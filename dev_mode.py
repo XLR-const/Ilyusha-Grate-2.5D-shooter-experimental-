@@ -196,7 +196,8 @@ class DevGame:
 
         # Стрельба
         mouse_buttons = pygame.mouse.get_pressed()
-        if mouse_buttons[0] and self.weapon:
+        space_press = pygame.key.get_pressed()[pygame.K_SPACE]
+        if (mouse_buttons[0] or space_press) and self.weapon:
             if self.weapon.is_continuous and not self.weapon.reloading:
                 self.weapon.fire()
 
